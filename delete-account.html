@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Delete Account – MathCoins</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background: #f9f9f9;
+      color: #222;
+      line-height: 1.8;
+    }
+    .wrapper {
+      max-width: 700px;
+      margin: 0 auto;
+      background: #fff;
+      padding: 60px 50px;
+      box-shadow: 0 2px 20px rgba(0,0,0,0.06);
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 36px;
+      border-bottom: 3px solid #F5A623;
+      padding-bottom: 24px;
+    }
+    .logo-circle {
+      width: 52px; height: 52px;
+      border-radius: 14px;
+      background: #F5A623;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 22px; font-weight: 900; color: #000;
+    }
+    .brand-name { font-size: 26px; font-weight: 800; color: #111; }
+    .brand-sub { font-size: 13px; color: #888; margin-top: 2px; }
+
+    h1 { font-size: 28px; font-weight: 800; color: #111; margin-bottom: 10px; }
+    .subtitle { color: #888; font-size: 14px; margin-bottom: 36px; }
+
+    h2 {
+      font-size: 17px; font-weight: 700; color: #111;
+      margin-top: 32px; margin-bottom: 10px;
+      padding-left: 12px;
+      border-left: 4px solid #F5A623;
+    }
+    p { margin-bottom: 14px; font-size: 15px; color: #333; }
+    ul { margin: 8px 0 16px 22px; }
+    li { margin-bottom: 8px; font-size: 15px; color: #333; }
+
+    .warning-box {
+      background: #fff8ec;
+      border: 1px solid #F5A623;
+      border-radius: 10px;
+      padding: 18px 22px;
+      margin: 24px 0;
+      font-size: 14px;
+      color: #555;
+    }
+    .warning-box strong { color: #c47a00; }
+
+    .delete-box {
+      background: #fff0f0;
+      border: 1px solid #ff4444;
+      border-radius: 10px;
+      padding: 24px;
+      margin: 24px 0;
+      text-align: center;
+    }
+    .delete-box h3 {
+      color: #cc0000;
+      font-size: 18px;
+      margin-bottom: 8px;
+    }
+    .delete-box p {
+      color: #666;
+      font-size: 14px;
+      margin-bottom: 16px;
+    }
+    .email-btn {
+      display: inline-block;
+      background: #cc0000;
+      color: #fff;
+      padding: 14px 32px;
+      border-radius: 10px;
+      font-size: 15px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .email-btn:hover { background: #aa0000; }
+
+    .steps-box {
+      background: #f0f7ff;
+      border: 1px solid #4285F4;
+      border-radius: 10px;
+      padding: 20px 24px;
+      margin: 20px 0;
+    }
+    .steps-box h3 {
+      color: #4285F4;
+      font-size: 16px;
+      margin-bottom: 12px;
+    }
+    .step {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 10px;
+      font-size: 14px;
+      color: #333;
+    }
+    .step-num {
+      background: #4285F4;
+      color: white;
+      width: 24px; height: 24px;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 12px; font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    table {
+      width: 100%; border-collapse: collapse;
+      margin: 16px 0; font-size: 14px;
+    }
+    th {
+      background: #F5A623; color: #000; font-weight: 700;
+      padding: 10px 14px; text-align: left;
+    }
+    td { padding: 10px 14px; border-bottom: 1px solid #eee; color: #333; }
+    tr:nth-child(even) td { background: #fafafa; }
+
+    .footer {
+      margin-top: 50px; padding-top: 24px;
+      border-top: 1px solid #eee;
+      font-size: 13px; color: #aaa; text-align: center;
+    }
+
+    @media (max-width: 600px) {
+      .wrapper { padding: 30px 20px; }
+      h1 { font-size: 22px; }
+    }
+  </style>
+</head>
+<body>
+<div class="wrapper">
+
+  <!-- Brand -->
+  <div class="brand">
+    <div class="logo-circle">M</div>
+    <div>
+      <div class="brand-name">MathCoins</div>
+      <div class="brand-sub">Answer. Earn. Redeem.</div>
+    </div>
+  </div>
+
+  <h1>Delete Your Account</h1>
+  <p class="subtitle">Last Updated: April 4, 2026</p>
+
+  <p>
+    We respect your right to control your personal data. If you wish to permanently delete your
+    MathCoins account and all associated data, you can request deletion using the method below.
+  </p>
+
+  <div class="warning-box">
+    <strong>⚠️ Important:</strong> Account deletion is permanent and cannot be undone.
+    All your Gold Coins, game progress, and personal data will be permanently erased.
+    Any pending redemption requests will be cancelled.
+  </div>
+
+  <!-- How To Delete -->
+  <h2>How To Request Account Deletion</h2>
+
+  <div class="steps-box">
+    <h3>📧 Send Us A Deletion Request</h3>
+    <div class="step">
+      <div class="step-num">1</div>
+      <div>Send an email to us from your <strong>registered Google email address</strong></div>
+    </div>
+    <div class="step">
+      <div class="step-num">2</div>
+      <div>Use the subject line: <strong>"Account Deletion Request – MathCoins"</strong></div>
+    </div>
+    <div class="step">
+      <div class="step-num">3</div>
+      <div>Include your <strong>registered email address</strong> and <strong>full name</strong> in the email body</div>
+    </div>
+    <div class="step">
+      <div class="step-num">4</div>
+      <div>We will confirm and process your deletion within <strong>30 days</strong></div>
+    </div>
+  </div>
+
+  <div class="delete-box">
+    <h3>🗑️ Request Account Deletion</h3>
+    <p>
+      Tap the button below to send us a deletion request email.<br>
+      Make sure to send from your registered Google account email.
+    </p>
+    
+      class="email-btn"
+      href="mailto:your@email.com?subject=Account%20Deletion%20Request%20%E2%80%93%20MathCoins&body=Hello%2C%0A%0AI%20would%20like%20to%20permanently%20delete%20my%20MathCoins%20account.%0A%0ARegistered%20Email%3A%20%0AFull%20Name%3A%20%0A%0APlease%20delete%20all%20my%20data.%0A%0AThank%20you."
+    >
+      📧 Send Deletion Request
+    </a>
+  </div>
+
+  <!-- What Gets Deleted -->
+  <h2>What Data Gets Deleted</h2>
+  <table>
+    <tr>
+      <th>Data Type</th>
+      <th>Deletion Timeline</th>
+    </tr>
+    <tr>
+      <td>Google account link & User ID</td>
+      <td>Within 30 days</td>
+    </tr>
+    <tr>
+      <td>Gold Coin balance</td>
+      <td>Within 30 days</td>
+    </tr>
+    <tr>
+      <td>Game activity & daily progress</td>
+      <td>Within 30 days</td>
+    </tr>
+    <tr>
+      <td>Notification preferences</td>
+      <td>Within 30 days</td>
+    </tr>
+    <tr>
+      <td>UPI ID (if submitted)</td>
+      <td>Within 30 days</td>
+    </tr>
+    <tr>
+      <td>Redemption records</td>
+      <td>Retained up to 2 years (legal requirement)</td>
+    </tr>
+  </table>
+
+  <p>
+    Redemption records are retained for up to 2 years after deletion for financial
+    record-keeping and fraud prevention purposes as required by applicable law.
+    All other data is permanently deleted within 30 days.
+  </p>
+
+  <!-- What Happens -->
+  <h2>What Happens After Deletion</h2>
+  <ul>
+    <li>You will be permanently logged out of MathCoins</li>
+    <li>All your Gold Coins will be forfeited and cannot be recovered</li>
+    <li>Any pending redemption requests will be cancelled</li>
+    <li>You can create a new account in the future using Google Sign-In</li>
+    <li>Your new account will start fresh with zero coins</li>
+  </ul>
+
+  <!-- Contact -->
+  <h2>Contact Us</h2>
+  <p>
+    If you have any questions about the deletion process, please contact us at:
+  </p>
+  <ul>
+    <li><strong>Email:</strong>shahansh.2616@gmail.com</li>
+    <li><strong>Response Time:</strong> Within 5–7 business days</li>
+  </ul>
+
+  <div class="footer">
+    &copy; 2026 MathCoins. All rights reserved.
+  </div>
+
+</div>
+</body>
+</html>
