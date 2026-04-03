@@ -7,87 +7,89 @@
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
     body {
-      font-family: 'Segoe UI', Arial, sans-serif;
-      background: #f9f9f9;
+      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      background: #f4f7f9;
       color: #222;
-      line-height: 1.8;
+      line-height: 1.6;
     }
     .wrapper {
       max-width: 700px;
-      margin: 0 auto;
+      margin: 40px auto;
       background: #fff;
-      padding: 60px 50px;
-      box-shadow: 0 2px 20px rgba(0,0,0,0.06);
+      padding: 40px;
+      border-radius: 12px;
+      box-shadow: 0 4px 25px rgba(0,0,0,0.08);
     }
     .brand {
       display: flex;
       align-items: center;
       gap: 14px;
-      margin-bottom: 36px;
+      margin-bottom: 30px;
       border-bottom: 3px solid #F5A623;
-      padding-bottom: 24px;
+      padding-bottom: 20px;
     }
     .logo-circle {
-      width: 52px; height: 52px;
-      border-radius: 14px;
+      width: 50px; height: 50px;
+      border-radius: 12px;
       background: #F5A623;
       display: flex; align-items: center; justify-content: center;
-      font-size: 22px; font-weight: 900; color: #000;
+      font-size: 24px; font-weight: 900; color: #000;
     }
     .brand-name { font-size: 26px; font-weight: 800; color: #111; }
-    .brand-sub { font-size: 13px; color: #888; margin-top: 2px; }
+    .brand-sub { font-size: 13px; color: #888; margin-top: -2px; }
 
-    h1 { font-size: 28px; font-weight: 800; color: #111; margin-bottom: 10px; }
-    .subtitle { color: #888; font-size: 14px; margin-bottom: 36px; }
+    h1 { font-size: 28px; font-weight: 800; color: #111; margin-bottom: 8px; }
+    .subtitle { color: #888; font-size: 14px; margin-bottom: 30px; }
 
     h2 {
-      font-size: 17px; font-weight: 700; color: #111;
-      margin-top: 32px; margin-bottom: 10px;
+      font-size: 18px; font-weight: 700; color: #111;
+      margin-top: 35px; margin-bottom: 12px;
       padding-left: 12px;
       border-left: 4px solid #F5A623;
     }
-    p { margin-bottom: 14px; font-size: 15px; color: #333; }
-    ul { margin: 8px 0 16px 22px; }
-    li { margin-bottom: 8px; font-size: 15px; color: #333; }
+    p { margin-bottom: 15px; font-size: 15px; color: #444; }
+    ul { margin: 10px 0 20px 25px; }
+    li { margin-bottom: 10px; font-size: 15px; color: #444; }
 
     .warning-box {
       background: #fff8ec;
       border: 1px solid #F5A623;
       border-radius: 10px;
-      padding: 18px 22px;
-      margin: 24px 0;
+      padding: 20px;
+      margin: 25px 0;
       font-size: 14px;
       color: #555;
     }
-    .warning-box strong { color: #c47a00; }
+    .warning-box strong { color: #b36b00; }
 
     .delete-box {
       background: #fff0f0;
       border: 1px solid #ff4444;
-      border-radius: 10px;
-      padding: 24px;
-      margin: 24px 0;
+      border-radius: 12px;
+      padding: 30px;
+      margin: 30px 0;
       text-align: center;
     }
     .delete-box h3 {
       color: #cc0000;
-      font-size: 18px;
-      margin-bottom: 8px;
+      font-size: 19px;
+      margin-bottom: 10px;
     }
     .delete-box p {
       color: #666;
       font-size: 14px;
-      margin-bottom: 16px;
+      margin-bottom: 20px;
     }
     .email-btn {
       display: inline-block;
       background: #cc0000;
       color: #fff;
-      padding: 14px 32px;
+      padding: 15px 35px;
       border-radius: 10px;
-      font-size: 15px;
+      font-size: 16px;
       font-weight: 700;
       text-decoration: none;
+      transition: background 0.3s ease;
     }
     .email-btn:hover { background: #aa0000; }
 
@@ -95,20 +97,21 @@
       background: #f0f7ff;
       border: 1px solid #4285F4;
       border-radius: 10px;
-      padding: 20px 24px;
-      margin: 20px 0;
+      padding: 20px;
+      margin: 25px 0;
     }
     .steps-box h3 {
       color: #4285F4;
       font-size: 16px;
-      margin-bottom: 12px;
+      margin-bottom: 15px;
     }
     .step {
       display: flex;
-      gap: 12px;
-      margin-bottom: 10px;
+      gap: 15px;
+      margin-bottom: 12px;
       font-size: 14px;
       color: #333;
+      align-items: flex-start;
     }
     .step-num {
       background: #4285F4;
@@ -120,33 +123,35 @@
       flex-shrink: 0;
     }
 
+    .table-container { overflow-x: auto; }
     table {
       width: 100%; border-collapse: collapse;
-      margin: 16px 0; font-size: 14px;
+      margin: 20px 0; font-size: 14px;
     }
     th {
       background: #F5A623; color: #000; font-weight: 700;
-      padding: 10px 14px; text-align: left;
+      padding: 12px; text-align: left;
     }
-    td { padding: 10px 14px; border-bottom: 1px solid #eee; color: #333; }
+    td { padding: 12px; border-bottom: 1px solid #eee; color: #333; }
     tr:nth-child(even) td { background: #fafafa; }
 
     .footer {
-      margin-top: 50px; padding-top: 24px;
+      margin-top: 50px; padding-top: 25px;
       border-top: 1px solid #eee;
       font-size: 13px; color: #aaa; text-align: center;
     }
 
     @media (max-width: 600px) {
-      .wrapper { padding: 30px 20px; }
-      h1 { font-size: 22px; }
+      .wrapper { margin: 0; padding: 30px 20px; border-radius: 0; }
+      h1 { font-size: 24px; }
+      .brand-name { font-size: 22px; }
     }
   </style>
 </head>
 <body>
+
 <div class="wrapper">
 
-  <!-- Brand -->
   <div class="brand">
     <div class="logo-circle">M</div>
     <div>
@@ -167,16 +172,15 @@
     <strong>⚠️ Important:</strong> Account deletion is permanent and cannot be undone.
     All your Gold Coins, game progress, and personal data will be permanently erased.
     Any pending redemption requests will be cancelled.
-  </div>
+  </p>
 
-  <!-- How To Delete -->
   <h2>How To Request Account Deletion</h2>
 
   <div class="steps-box">
     <h3>📧 Send Us A Deletion Request</h3>
     <div class="step">
       <div class="step-num">1</div>
-      <div>Send an email to us from your <strong>registered Google email address</strong></div>
+      <div>Send an email to us from your <strong>registered Google email address</strong>.</div>
     </div>
     <div class="step">
       <div class="step-num">2</div>
@@ -184,11 +188,11 @@
     </div>
     <div class="step">
       <div class="step-num">3</div>
-      <div>Include your <strong>registered email address</strong> and <strong>full name</strong> in the email body</div>
+      <div>Include your <strong>registered email address</strong> and <strong>full name</strong> in the email body.</div>
     </div>
     <div class="step">
       <div class="step-num">4</div>
-      <div>We will confirm and process your deletion within <strong>30 days</strong></div>
+      <div>We will confirm and process your deletion within <strong>30 days</strong>.</div>
     </div>
   </div>
 
@@ -196,48 +200,48 @@
     <h3>🗑️ Request Account Deletion</h3>
     <p>
       Tap the button below to send us a deletion request email.<br>
-      Make sure to send from your registered Google account email.
+      Make sure to send it from your registered Google account email.
     </p>
     
-      class="email-btn"
-      href="mailto:your@email.com?subject=Account%20Deletion%20Request%20%E2%80%93%20MathCoins&body=Hello%2C%0A%0AI%20would%20like%20to%20permanently%20delete%20my%20MathCoins%20account.%0A%0ARegistered%20Email%3A%20%0AFull%20Name%3A%20%0A%0APlease%20delete%20all%20my%20data.%0A%0AThank%20you."
-    >
-      📧 Send Deletion Request
+    <a class="email-btn" 
+       href="mailto:shahansh.2616@gmail.com?subject=Account%20Deletion%20Request%20%E2%80%93%20MathCoins&body=Hello%2C%0A%0AI%20would%20like%20to%20permanently%20delete%20my%20MathCoins%20account.%0A%0ARegistered%20Email%3A%20%0AFull%20Name%3A%20%0A%0APlease%20delete%20all%20my%20data.%0A%0AThank%20you.">
+       📧 Send Deletion Request
     </a>
   </div>
 
-  <!-- What Gets Deleted -->
   <h2>What Data Gets Deleted</h2>
-  <table>
-    <tr>
-      <th>Data Type</th>
-      <th>Deletion Timeline</th>
-    </tr>
-    <tr>
-      <td>Google account link & User ID</td>
-      <td>Within 30 days</td>
-    </tr>
-    <tr>
-      <td>Gold Coin balance</td>
-      <td>Within 30 days</td>
-    </tr>
-    <tr>
-      <td>Game activity & daily progress</td>
-      <td>Within 30 days</td>
-    </tr>
-    <tr>
-      <td>Notification preferences</td>
-      <td>Within 30 days</td>
-    </tr>
-    <tr>
-      <td>UPI ID (if submitted)</td>
-      <td>Within 30 days</td>
-    </tr>
-    <tr>
-      <td>Redemption records</td>
-      <td>Retained up to 2 years (legal requirement)</td>
-    </tr>
-  </table>
+  <div class="table-container">
+    <table>
+      <tr>
+        <th>Data Type</th>
+        <th>Deletion Timeline</th>
+      </tr>
+      <tr>
+        <td>Google account link & User ID</td>
+        <td>Within 30 days</td>
+      </tr>
+      <tr>
+        <td>Gold Coin balance</td>
+        <td>Within 30 days</td>
+      </tr>
+      <tr>
+        <td>Game activity & daily progress</td>
+        <td>Within 30 days</td>
+      </tr>
+      <tr>
+        <td>Notification preferences</td>
+        <td>Within 30 days</td>
+      </tr>
+      <tr>
+        <td>UPI ID (if submitted)</td>
+        <td>Within 30 days</td>
+      </tr>
+      <tr>
+        <td>Redemption records</td>
+        <td>Retained up to 2 years (legal requirement)</td>
+      </tr>
+    </table>
+  </div>
 
   <p>
     Redemption records are retained for up to 2 years after deletion for financial
@@ -245,23 +249,21 @@
     All other data is permanently deleted within 30 days.
   </p>
 
-  <!-- What Happens -->
   <h2>What Happens After Deletion</h2>
   <ul>
-    <li>You will be permanently logged out of MathCoins</li>
-    <li>All your Gold Coins will be forfeited and cannot be recovered</li>
-    <li>Any pending redemption requests will be cancelled</li>
-    <li>You can create a new account in the future using Google Sign-In</li>
-    <li>Your new account will start fresh with zero coins</li>
+    <li>You will be permanently logged out of MathCoins.</li>
+    <li>All your Gold Coins will be forfeited and cannot be recovered.</li>
+    <li>Any pending redemption requests will be cancelled.</li>
+    <li>You can create a new account in the future using Google Sign-In.</li>
+    <li>Your new account will start fresh with zero coins.</li>
   </ul>
 
-  <!-- Contact -->
   <h2>Contact Us</h2>
   <p>
     If you have any questions about the deletion process, please contact us at:
   </p>
   <ul>
-    <li><strong>Email:</strong>shahansh.2616@gmail.com</li>
+    <li><strong>Email:</strong> shahansh.2616@gmail.com</li>
     <li><strong>Response Time:</strong> Within 5–7 business days</li>
   </ul>
 
