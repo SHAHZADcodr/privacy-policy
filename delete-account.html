@@ -3,211 +3,522 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Delete Account – MathCoins</title>
+  <title>Data &amp; Account Management – MathsCoin</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <style>
+    :root {
+      --gold: #F5A623;
+      --gold-dark: #c47a00;
+      --gold-light: #fff8ec;
+      --ink: #0f0f0f;
+      --ink-soft: #3a3a3a;
+      --ink-mute: #777;
+      --rule: #e8e3da;
+      --bg: #faf9f7;
+      --white: #ffffff;
+      --red: #c0392b;
+      --red-light: #fff5f5;
+      --blue: #2563eb;
+      --blue-light: #eff6ff;
+      --navy: #0a0f23;
+    }
+
     * { margin: 0; padding: 0; box-sizing: border-box; }
+
     body {
-      font-family: 'Segoe UI', Arial, sans-serif;
-      background: #f4f7f9;
-      color: #222;
-      line-height: 1.6;
+      font-family: 'DM Sans', sans-serif;
+      background: var(--bg);
+      color: var(--ink-soft);
+      line-height: 1.85;
+      font-size: 15px;
     }
-    .wrapper {
-      max-width: 700px;
-      margin: 40px auto;
-      background: #fff;
-      padding: 40px;
-      border-radius: 12px;
-      box-shadow: 0 4px 25px rgba(0,0,0,0.08);
+
+    .page {
+      max-width: 780px;
+      margin: 0 auto;
+      background: var(--white);
+      box-shadow: 0 4px 60px rgba(0,0,0,0.07);
     }
-    .brand {
+
+    /* ── Header ── */
+    .header {
+      background: var(--navy);
+      padding: 48px 60px 40px;
+      position: relative;
+      overflow: hidden;
+    }
+    .header::before {
+      content: '';
+      position: absolute;
+      top: -80px; right: -80px;
+      width: 300px; height: 300px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(245,166,35,0.12) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .brand-row {
       display: flex;
       align-items: center;
-      gap: 14px;
-      margin-bottom: 30px;
-      border-bottom: 3px solid #F5A623;
-      padding-bottom: 20px;
+      gap: 16px;
+      margin-bottom: 28px;
     }
-    .logo-circle {
-      width: 50px; height: 50px;
+    .logo {
+      width: 48px; height: 48px;
       border-radius: 12px;
-      background: #F5A623;
+      background: var(--gold);
       display: flex; align-items: center; justify-content: center;
-      font-size: 24px; font-weight: 900; color: #000;
+      font-family: 'DM Serif Display', serif;
+      font-size: 24px; color: #000; font-weight: 900;
+      flex-shrink: 0;
     }
-    .brand-name { font-size: 26px; font-weight: 800; color: #111; }
-    .brand-sub { font-size: 13px; color: #888; }
-    h1 { font-size: 28px; font-weight: 800; color: #111; margin-bottom: 8px; }
-    .subtitle { color: #888; font-size: 14px; margin-bottom: 30px; }
-    h2 {
-      font-size: 18px; font-weight: 700; color: #111;
-      margin-top: 35px; margin-bottom: 12px;
-      padding-left: 12px;
-      border-left: 4px solid #F5A623;
+    .brand-name {
+      font-family: 'DM Serif Display', serif;
+      font-size: 22px; color: #fff;
     }
-    p { margin-bottom: 15px; font-size: 15px; color: #444; }
-    ul { margin: 10px 0 20px 25px; }
-    li { margin-bottom: 10px; font-size: 15px; color: #444; }
-    .warning-box {
-      background: #fff8ec;
-      border: 1px solid #F5A623;
-      border-radius: 10px;
-      padding: 20px;
-      margin: 25px 0;
-      font-size: 14px;
-      color: #555;
+    .brand-tagline {
+      font-size: 11px;
+      color: rgba(255,255,255,0.4);
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      margin-top: 3px;
     }
-    .warning-box strong { color: #b36b00; }
-    .delete-box {
-      background: #fff0f0;
-      border: 1px solid #ff4444;
-      border-radius: 12px;
-      padding: 30px;
-      margin: 30px 0;
-      text-align: center;
-    }
-    .delete-box h3 { color: #cc0000; font-size: 19px; margin-bottom: 10px; }
-    .delete-box p { color: #666; font-size: 14px; margin-bottom: 20px; }
-    .email-btn {
-      display: inline-block;
-      background: #cc0000;
+    .header h1 {
+      font-family: 'DM Serif Display', serif;
+      font-size: 36px;
       color: #fff;
-      padding: 15px 35px;
-      border-radius: 10px;
-      font-size: 16px;
-      font-weight: 700;
-      text-decoration: none;
+      font-weight: 400;
+      margin-bottom: 8px;
     }
-    .email-btn:hover { background: #aa0000; }
-    .steps-box {
-      background: #f0f7ff;
-      border: 1px solid #4285F4;
-      border-radius: 10px;
-      padding: 20px;
-      margin: 25px 0;
+    .meta { font-size: 12px; color: rgba(255,255,255,0.3); letter-spacing: 0.5px; }
+    .gold-bar {
+      height: 3px;
+      background: linear-gradient(90deg, var(--gold), transparent);
+      margin-top: 30px;
     }
-    .steps-box h3 { color: #4285F4; font-size: 16px; margin-bottom: 15px; }
-    .step {
+
+    /* ── Body ── */
+    .body { padding: 52px 60px 60px; }
+
+    .intro {
+      font-size: 15px;
+      color: var(--ink-mute);
+      border-left: 3px solid var(--gold);
+      padding-left: 20px;
+      margin-bottom: 36px;
+      line-height: 1.9;
+    }
+
+    /* ── Notice boxes ── */
+    .notice {
+      border-radius: 10px;
+      padding: 18px 22px;
+      margin-bottom: 32px;
+      font-size: 13.5px;
+      line-height: 1.75;
+    }
+    .notice-amber {
+      background: var(--gold-light);
+      border: 1px solid rgba(245,166,35,0.35);
+      color: #6b4a00;
+    }
+    .notice-amber strong { color: var(--gold-dark); }
+    .notice-red {
+      background: var(--red-light);
+      border: 1px solid rgba(192,57,43,0.2);
+      color: #7a1a1a;
+    }
+    .notice-red strong { color: var(--red); }
+
+    /* ── Sections ── */
+    .section {
+      margin-bottom: 44px;
+      padding-bottom: 44px;
+      border-bottom: 1px solid var(--rule);
+    }
+    .section:last-of-type { border-bottom: none; margin-bottom: 0; }
+
+    h2 {
+      font-family: 'DM Serif Display', serif;
+      font-size: 20px;
+      font-weight: 400;
+      color: var(--ink);
+      margin-bottom: 18px;
       display: flex;
-      gap: 15px;
-      margin-bottom: 12px;
-      font-size: 14px;
-      color: #333;
-      align-items: flex-start;
+      align-items: center;
+      gap: 12px;
     }
-    .step-num {
-      background: #4285F4;
-      color: white;
-      width: 24px; height: 24px;
+    h2 .num {
+      display: inline-flex;
+      align-items: center; justify-content: center;
+      width: 28px; height: 28px;
       border-radius: 50%;
-      display: flex; align-items: center; justify-content: center;
+      background: var(--gold);
+      color: #000;
+      font-family: 'DM Sans', sans-serif;
       font-size: 12px; font-weight: 700;
       flex-shrink: 0;
     }
-    table { width: 100%; border-collapse: collapse; margin: 20px 0; font-size: 14px; }
-    th { background: #F5A623; color: #000; font-weight: 700; padding: 12px; text-align: left; }
-    td { padding: 12px; border-bottom: 1px solid #eee; color: #333; }
-    tr:nth-child(even) td { background: #fafafa; }
-    .footer {
-      margin-top: 50px; padding-top: 25px;
-      border-top: 1px solid #eee;
-      font-size: 13px; color: #aaa; text-align: center;
+
+    p { margin-bottom: 12px; color: var(--ink-soft); }
+    p:last-child { margin-bottom: 0; }
+
+    ul { list-style: none; padding: 0; margin-bottom: 14px; }
+    ul li {
+      padding: 7px 0 7px 22px;
+      position: relative;
+      font-size: 14.5px;
+      color: var(--ink-soft);
+      border-bottom: 1px solid #f3f0eb;
     }
-    @media (max-width: 600px) {
-      .wrapper { margin: 0; padding: 30px 20px; border-radius: 0; }
-      h1 { font-size: 24px; }
+    ul li:last-child { border-bottom: none; }
+    ul li::before {
+      content: '';
+      position: absolute;
+      left: 0; top: 16px;
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: var(--gold);
+    }
+    ul li strong { color: var(--ink); font-weight: 600; }
+
+    /* ── Steps ── */
+    .steps {
+      background: var(--blue-light);
+      border: 1px solid rgba(37,99,235,0.15);
+      border-radius: 12px;
+      padding: 24px 28px;
+      margin: 20px 0 28px;
+    }
+    .steps-title {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      color: var(--blue);
+      margin-bottom: 18px;
+    }
+    .step {
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+      margin-bottom: 14px;
+    }
+    .step:last-child { margin-bottom: 0; }
+    .step-num {
+      width: 26px; height: 26px;
+      border-radius: 50%;
+      background: var(--blue);
+      color: #fff;
+      font-size: 12px; font-weight: 700;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+    .step-text { font-size: 14px; color: #1e3a8a; line-height: 1.7; }
+    .step-text strong { color: #1e3a8a; font-weight: 700; }
+
+    /* ── CTA button ── */
+    .cta-wrap {
+      background: var(--navy);
+      border-radius: 14px;
+      padding: 32px 36px;
+      text-align: center;
+      margin: 28px 0;
+    }
+    .cta-wrap p {
+      color: rgba(255,255,255,0.55);
+      font-size: 13.5px;
+      margin-bottom: 20px;
+    }
+    .cta-btn {
+      display: inline-block;
+      background: var(--gold);
+      color: #000;
+      padding: 14px 36px;
+      border-radius: 10px;
+      font-size: 15px;
+      font-weight: 700;
+      text-decoration: none;
+      letter-spacing: 0.2px;
+      transition: opacity 0.15s;
+    }
+    .cta-btn:hover { opacity: 0.88; }
+    .cta-note {
+      font-size: 12px;
+      color: rgba(255,255,255,0.25);
+      margin-top: 14px;
+      margin-bottom: 0;
+    }
+
+    /* ── Table ── */
+    .table-wrap {
+      overflow-x: auto;
+      border-radius: 10px;
+      border: 1px solid var(--rule);
+      margin: 18px 0 24px;
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+    th {
+      background: var(--navy);
+      color: var(--gold);
+      font-weight: 600;
+      padding: 12px 16px;
+      text-align: left;
+      letter-spacing: 0.3px;
+    }
+    td { padding: 11px 16px; border-bottom: 1px solid var(--rule); color: var(--ink-soft); }
+    tr:last-child td { border-bottom: none; }
+    tr:nth-child(even) td { background: var(--bg); }
+    .badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 20px;
+      letter-spacing: 0.3px;
+    }
+    .badge-green { background: #dcfce7; color: #166534; }
+    .badge-amber { background: #fef9c3; color: #854d0e; }
+
+    /* ── Contact card ── */
+    .contact-card {
+      background: var(--navy);
+      border-radius: 14px;
+      padding: 30px 34px;
+    }
+    .contact-card-title {
+      font-family: 'DM Serif Display', serif;
+      font-size: 18px;
+      color: #fff;
+      font-weight: 400;
+      margin-bottom: 6px;
+    }
+    .contact-card-sub {
+      font-size: 13px;
+      color: rgba(255,255,255,0.35);
+      margin-bottom: 22px;
+    }
+    .contact-row {
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+      margin-bottom: 14px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+    .contact-row:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+    .contact-label {
+      font-size: 11px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.3);
+      min-width: 110px;
+      padding-top: 2px;
+    }
+    .contact-val { font-size: 14px; color: rgba(255,255,255,0.8); }
+    .contact-val a { color: var(--gold); text-decoration: none; font-weight: 600; }
+    .contact-val a:hover { text-decoration: underline; }
+
+    /* ── Footer ── */
+    .footer {
+      background: var(--navy);
+      padding: 20px 60px;
+      font-size: 12px;
+      color: rgba(255,255,255,0.2);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      letter-spacing: 0.3px;
+    }
+
+    @media (max-width: 640px) {
+      .header { padding: 36px 28px 30px; }
+      .body { padding: 36px 24px 48px; }
+      .header h1 { font-size: 26px; }
+      .footer { padding: 18px 24px; flex-direction: column; gap: 6px; text-align: center; }
+      .cta-wrap { padding: 24px 20px; }
     }
   </style>
 </head>
 <body>
-<div class="wrapper">
+<div class="page">
 
-  <div class="brand">
-    <div class="logo-circle">M</div>
-    <div>
-      <div class="brand-name">MathCoins</div>
-      <div class="brand-sub">Answer. Earn. Redeem.</div>
+  <!-- Header -->
+  <div class="header">
+    <div class="brand-row">
+      <div class="logo">M</div>
+      <div>
+        <div class="brand-name">MathsCoin</div>
+        <div class="brand-tagline">Learn · Play · Earn</div>
+      </div>
     </div>
+    <h1>Account &amp; Data Management</h1>
+    <div class="meta">Last Updated: April 4, 2026 &nbsp;·&nbsp; Version 1.2</div>
+    <div class="gold-bar"></div>
   </div>
 
-  <h1>Delete Your Account</h1>
-  <p class="subtitle">Last Updated: April 4, 2026</p>
+  <!-- Body -->
+  <div class="body">
 
-  <p>
-    We respect your right to control your personal data. If you wish to permanently
-    delete your MathCoins account and all associated data, you can request deletion
-    using the method below.
-  </p>
-
-  <div class="warning-box">
-    <strong>⚠️ Important:</strong> Account deletion is permanent and cannot be undone.
-    All your Gold Coins, game progress, and personal data will be permanently erased.
-    Any pending redemption requests will be cancelled.
-  </div>
-
-  <h2>How To Request Account Deletion</h2>
-
-  <div class="steps-box">
-    <h3>📧 Send Us A Deletion Request</h3>
-    <div class="step">
-      <div class="step-num">1</div>
-      <div>Send an email from your <strong>registered Google email address</strong>.</div>
-    </div>
-    <div class="step">
-      <div class="step-num">2</div>
-      <div>Use subject line: <strong>"Account Deletion Request – MathCoins"</strong></div>
-    </div>
-    <div class="step">
-      <div class="step-num">3</div>
-      <div>Include your <strong>registered email</strong> and <strong>full name</strong>.</div>
-    </div>
-    <div class="step">
-      <div class="step-num">4</div>
-      <div>We will process your deletion within <strong>30 days</strong>.</div>
-    </div>
-  </div>
-
-  <div class="delete-box">
-    <h3>🗑️ Request Account Deletion</h3>
-    <p>
-      Tap the button below to send us a deletion request email.<br>
-      Send it from your registered Google account email.
+    <p class="intro">
+      MathsCoin respects your right to control your personal data. This page outlines the process for submitting a data or account deletion request, what information is removed, and the applicable timelines — in compliance with Google Play Store policies and applicable data protection regulations.
     </p>
-    <a class="email-btn"
-       href="mailto:shahansh.2616@gmail.com?subject=Account%20Deletion%20Request%20%E2%80%93%20MathCoins&body=Hello%2C%0A%0AI%20would%20like%20to%20permanently%20delete%20my%20MathCoins%20account.%0A%0ARegistered%20Email%3A%20%0AFull%20Name%3A%20%0A%0APlease%20delete%20all%20my%20data.%0A%0AThank%20you.">
-      📧 Send Deletion Request
-    </a>
-  </div>
 
-  <h2>What Data Gets Deleted</h2>
-  <table>
-    <tr><th>Data Type</th><th>Deletion Timeline</th></tr>
-    <tr><td>Google account link & User ID</td><td>Within 30 days</td></tr>
-    <tr><td>Gold Coin balance</td><td>Within 30 days</td></tr>
-    <tr><td>Game activity & daily progress</td><td>Within 30 days</td></tr>
-    <tr><td>Notification preferences</td><td>Within 30 days</td></tr>
-    <tr><td>UPI ID (if submitted)</td><td>Within 30 days</td></tr>
-    <tr><td>Redemption records</td><td>Retained up to 2 years (legal requirement)</td></tr>
-  </table>
+    <div class="notice notice-amber">
+      <strong>Your Rights:</strong> Under applicable data protection law, you have the right to request access, correction, restriction, or permanent deletion of personal data we hold about you. We honour all such requests promptly and without condition.
+    </div>
 
-  <h2>What Happens After Deletion</h2>
-  <ul>
-    <li>You will be permanently logged out of MathCoins.</li>
-    <li>All your Gold Coins will be forfeited and cannot be recovered.</li>
-    <li>Any pending redemption requests will be cancelled.</li>
-    <li>You can create a new account in future using Google Sign-In.</li>
-    <li>Your new account will start fresh with zero coins.</li>
-  </ul>
+    <!-- Section 1 -->
+    <div class="section">
+      <h2><span class="num">1</span> Before You Proceed</h2>
+      <p>Account deletion is a permanent, irreversible action. Once processed, your data cannot be recovered and access to your account will be permanently revoked.</p>
 
-  <h2>Contact Us</h2>
-  <p>If you have any questions about the deletion process, contact us at:</p>
-  <ul>
-    <li><strong>Email:</strong> shahansh.2616@gmail.com</li>
-    <li><strong>Response Time:</strong> Within 5–7 business days</li>
-  </ul>
+      <div class="notice notice-red">
+        <strong>Please note:</strong> Upon deletion, your virtual Gold Coin balance, gameplay history, and all earned progress will be permanently forfeited. This action cannot be reversed, paused, or partially applied.
+      </div>
+
+      <p>If you wish to take a break from the App without losing your data, simply uninstall the application. Your account and balance will remain intact and accessible when you reinstall and sign in again.</p>
+    </div>
+
+    <!-- Section 2 -->
+    <div class="section">
+      <h2><span class="num">2</span> How to Submit a Deletion Request</h2>
+      <p>Account deletion is processed via email verification to confirm identity and protect against unauthorised requests. Please follow the steps below:</p>
+
+      <div class="steps">
+        <div class="steps-title">Submission Process</div>
+        <div class="step">
+          <div class="step-num">1</div>
+          <div class="step-text">Compose an email from your <strong>registered Google account address</strong> — the one used to sign in to MathsCoin.</div>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <div class="step-text">Use the subject line: <strong>"Account Deletion Request – MathsCoin"</strong></div>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <div class="step-text">In the body, include your <strong>registered email address</strong> and <strong>full name</strong> as they appear in your Google account.</div>
+        </div>
+        <div class="step">
+          <div class="step-num">4</div>
+          <div class="step-text">We will acknowledge your request within <strong>5–7 business days</strong> and complete the deletion within <strong>30 days</strong>.</div>
+        </div>
+      </div>
+
+      <div class="cta-wrap">
+        <p>Use the button below to open a pre-filled deletion request email.</p>
+        <a class="cta-btn"
+           href="mailto:mathscoin16@gmail.com?subject=Account%20Deletion%20Request%20%E2%80%93%20MathsCoin&body=Hello%20MathsCoin%20Support%2C%0A%0AI%20am%20writing%20to%20request%20the%20permanent%20deletion%20of%20my%20MathsCoin%20account%20and%20all%20associated%20data.%0A%0ARegistered%20Email%3A%20%0AFull%20Name%3A%20%0A%0APlease%20process%20this%20request%20and%20confirm%20once%20completed.%0A%0AThank%20you.">
+          Send Deletion Request
+        </a>
+        <p class="cta-note">Send from your registered Google account email address only.</p>
+      </div>
+    </div>
+
+    <!-- Section 3 -->
+    <div class="section">
+      <h2><span class="num">3</span> Data Removed Upon Deletion</h2>
+      <p>The following data categories are processed upon a confirmed deletion request:</p>
+
+      <div class="table-wrap">
+        <table>
+          <tr><th>Data Category</th><th>Action</th><th>Timeline</th></tr>
+          <tr>
+            <td>Google account link &amp; User ID</td>
+            <td><span class="badge badge-green">Permanently Deleted</span></td>
+            <td>Within 30 days</td>
+          </tr>
+          <tr>
+            <td>Virtual Gold Coin balance</td>
+            <td><span class="badge badge-green">Permanently Deleted</span></td>
+            <td>Within 30 days</td>
+          </tr>
+          <tr>
+            <td>Quiz responses &amp; daily progress</td>
+            <td><span class="badge badge-green">Permanently Deleted</span></td>
+            <td>Within 30 days</td>
+          </tr>
+          <tr>
+            <td>Mini-game activity &amp; history</td>
+            <td><span class="badge badge-green">Permanently Deleted</span></td>
+            <td>Within 30 days</td>
+          </tr>
+          <tr>
+            <td>Notification preferences</td>
+            <td><span class="badge badge-green">Permanently Deleted</span></td>
+            <td>Within 30 days</td>
+          </tr>
+          <tr>
+            <td>Share &amp; referral counters</td>
+            <td><span class="badge badge-green">Permanently Deleted</span></td>
+            <td>Within 30 days</td>
+          </tr>
+          <tr>
+            <td>Activity logs (fraud prevention)</td>
+            <td><span class="badge badge-amber">Retained — Legal Obligation</span></td>
+            <td>Up to 12 months</td>
+          </tr>
+        </table>
+      </div>
+
+      <p style="font-size:13px; color: var(--ink-mute);">Activity logs retained beyond 30 days are maintained solely to fulfil legal and fraud-prevention obligations and are not used for any other purpose.</p>
+    </div>
+
+    <!-- Section 4 -->
+    <div class="section">
+      <h2><span class="num">4</span> After Your Account Is Deleted</h2>
+      <ul>
+        <li>You will be permanently signed out of MathsCoin on all devices.</li>
+        <li>All virtual Gold Coins are forfeited and cannot be recovered or transferred.</li>
+        <li>Access to the App's features will be revoked until a new account is created.</li>
+        <li>You may create a new account at any time using Google Sign-In; it will begin with zero balance and no prior history.</li>
+        <li>A confirmation email will be sent to your registered address once deletion is complete.</li>
+      </ul>
+    </div>
+
+    <!-- Section 5 -->
+    <div class="section">
+      <h2><span class="num">5</span> Other Data Requests</h2>
+      <p>In addition to deletion, you may submit a request for any of the following at the contact address below:</p>
+      <ul>
+        <li><strong>Data Access:</strong> Request a summary of personal data we hold about you.</li>
+        <li><strong>Data Correction:</strong> Request correction of inaccurate account information.</li>
+        <li><strong>Processing Restriction:</strong> Request that we limit how your data is used in certain circumstances.</li>
+        <li><strong>Notification Opt-Out:</strong> Disable push notifications at any time directly within the App under Settings, without contacting support.</li>
+      </ul>
+      <p>All requests are acknowledged within 5–7 business days and fulfilled within 30 days.</p>
+    </div>
+
+    <!-- Section 6 -->
+    <div class="section">
+      <h2><span class="num">6</span> Contact &amp; Support</h2>
+      <div class="contact-card">
+        <div class="contact-card-title">Data Requests &amp; Support</div>
+        <div class="contact-card-sub">Reach out for any account, data, or privacy-related matter.</div>
+        <div class="contact-row">
+          <div class="contact-label">Application</div>
+          <div class="contact-val">MathsCoin</div>
+        </div>
+        <div class="contact-row">
+          <div class="contact-label">Email</div>
+          <div class="contact-val"><a href="mailto:mathscoin16@gmail.com">mathscoin16@gmail.com</a></div>
+        </div>
+        <div class="contact-row">
+          <div class="contact-label">Response Time</div>
+          <div class="contact-val">Within 5–7 business days</div>
+        </div>
+        <div class="contact-row">
+          <div class="contact-label">Deletion Subject</div>
+          <div class="contact-val"><em>"Account Deletion Request – MathsCoin"</em></div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /body -->
 
   <div class="footer">
-    &copy; 2026 MathCoins. All rights reserved.
+    <span>&copy; 2026 MathsCoin. All rights reserved.</span>
+    <span>Account Management v1.2 &nbsp;·&nbsp; mathscoin16@gmail.com</span>
   </div>
 
 </div>
