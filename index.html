@@ -3,476 +3,232 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Privacy Policy – MathsCoin</title>
+  <meta name="description" content="Privacy Policy for the MathCoins mobile application. Learn what information is collected, how it is used, shared, retained and how to request account deletion.">
+  <title>Privacy Policy – MathCoins</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --gold: #F5A623;
-      --gold-dark: #c47a00;
-      --gold-light: #fff8ec;
-      --ink: #0f0f0f;
-      --ink-soft: #3a3a3a;
-      --ink-mute: #777;
-      --rule: #e8e3da;
-      --bg: #faf9f7;
-      --white: #ffffff;
+      --gold:#F5A623; --gold-dark:#9b6100; --gold-light:#fff8ec;
+      --ink:#0f0f0f; --ink-soft:#3a3a3a; --ink-mute:#777;
+      --rule:#e8e3da; --bg:#faf9f7; --white:#fff;
     }
-
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-
-    body {
-      font-family: 'DM Sans', sans-serif;
-      background: var(--bg);
-      color: var(--ink-soft);
-      line-height: 1.85;
-      font-size: 15px;
-    }
-
-    /* ── Layout ── */
-    .page {
-      max-width: 800px;
-      margin: 0 auto;
-      background: var(--white);
-      padding: 0;
-      box-shadow: 0 4px 60px rgba(0,0,0,0.07);
-    }
-
-    /* ── Header ── */
-    .header {
-      background: #0a0f23;
-      padding: 48px 60px 40px;
-      position: relative;
-      overflow: hidden;
-    }
-    .header::before {
-      content: '';
-      position: absolute;
-      top: -60px; right: -60px;
-      width: 260px; height: 260px;
-      border-radius: 50%;
-      background: radial-gradient(circle, rgba(245,166,35,0.18) 0%, transparent 70%);
-    }
-    .brand-row {
-      display: flex;
-      align-items: center;
-      gap: 16px;
-      margin-bottom: 28px;
-    }
-    .logo {
-      width: 48px; height: 48px;
-      border-radius: 12px;
-      background: var(--gold);
-      display: flex; align-items: center; justify-content: center;
-      font-family: 'DM Serif Display', serif;
-      font-size: 24px; font-weight: 900; color: #000;
-      flex-shrink: 0;
-    }
-    .brand-name {
-      font-family: 'DM Serif Display', serif;
-      font-size: 22px;
-      color: #fff;
-      letter-spacing: 0.3px;
-    }
-    .brand-tagline {
-      font-size: 12px;
-      color: rgba(255,255,255,0.45);
-      letter-spacing: 1.5px;
-      text-transform: uppercase;
-      margin-top: 2px;
-    }
-    .header h1 {
-      font-family: 'DM Serif Display', serif;
-      font-size: 38px;
-      color: #fff;
-      font-weight: 400;
-      letter-spacing: -0.5px;
-      margin-bottom: 10px;
-    }
-    .meta {
-      font-size: 12px;
-      color: rgba(255,255,255,0.35);
-      letter-spacing: 0.5px;
-    }
-    .gold-bar {
-      height: 3px;
-      background: linear-gradient(90deg, var(--gold), transparent);
-      margin-top: 32px;
-    }
-
-    /* ── Body ── */
-    .body {
-      padding: 52px 60px 60px;
-    }
-
-    .intro {
-      font-size: 15px;
-      color: var(--ink-mute);
-      border-left: 3px solid var(--gold);
-      padding-left: 20px;
-      margin-bottom: 40px;
-      line-height: 1.9;
-    }
-
-    .callout {
-      background: var(--gold-light);
-      border: 1px solid rgba(245,166,35,0.3);
-      border-radius: 10px;
-      padding: 18px 24px;
-      margin-bottom: 44px;
-      font-size: 13.5px;
-      color: #6b4a00;
-      line-height: 1.7;
-    }
-    .callout strong { color: var(--gold-dark); }
-
-    /* ── Sections ── */
-    .section {
-      margin-bottom: 44px;
-      padding-bottom: 44px;
-      border-bottom: 1px solid var(--rule);
-    }
-    .section:last-of-type {
-      border-bottom: none;
-      margin-bottom: 0;
-    }
-
-    h2 {
-      font-family: 'DM Serif Display', serif;
-      font-size: 20px;
-      font-weight: 400;
-      color: var(--ink);
-      margin-bottom: 16px;
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-    h2 .num {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 28px; height: 28px;
-      border-radius: 50%;
-      background: var(--gold);
-      color: #000;
-      font-family: 'DM Sans', sans-serif;
-      font-size: 12px;
-      font-weight: 700;
-      flex-shrink: 0;
-    }
-
-    h3 {
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--ink);
-      letter-spacing: 0.8px;
-      text-transform: uppercase;
-      margin: 22px 0 10px;
-    }
-
-    p { margin-bottom: 12px; color: var(--ink-soft); }
-    p:last-child { margin-bottom: 0; }
-
-    ul {
-      padding-left: 0;
-      list-style: none;
-      margin-bottom: 14px;
-    }
-    ul li {
-      padding: 6px 0 6px 20px;
-      position: relative;
-      color: var(--ink-soft);
-      font-size: 14.5px;
-      border-bottom: 1px solid #f3f0eb;
-    }
-    ul li:last-child { border-bottom: none; }
-    ul li::before {
-      content: '';
-      position: absolute;
-      left: 0; top: 15px;
-      width: 6px; height: 6px;
-      border-radius: 50%;
-      background: var(--gold);
-    }
-    ul li strong { color: var(--ink); font-weight: 600; }
-
-    /* ── Table ── */
-    .table-wrap { overflow-x: auto; margin: 16px 0 20px; border-radius: 8px; border: 1px solid var(--rule); }
-    table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
-    th {
-      background: #0a0f23;
-      color: var(--gold);
-      font-weight: 600;
-      padding: 12px 16px;
-      text-align: left;
-      letter-spacing: 0.4px;
-    }
-    td { padding: 11px 16px; border-bottom: 1px solid var(--rule); color: var(--ink-soft); }
-    tr:last-child td { border-bottom: none; }
-    tr:nth-child(even) td { background: var(--bg); }
-
-    /* ── Contact card ── */
-    .contact-card {
-      background: #0a0f23;
-      border-radius: 12px;
-      padding: 28px 32px;
-      color: #fff;
-    }
-    .contact-card h3 { color: var(--gold); border: none; margin-top: 0; }
-    .contact-card p { color: rgba(255,255,255,0.6); font-size: 14px; }
-    .contact-card a { color: var(--gold); text-decoration: none; font-weight: 600; }
-    .contact-card a:hover { text-decoration: underline; }
-    .contact-item {
-      display: flex;
-      align-items: flex-start;
-      gap: 12px;
-      margin-top: 14px;
-    }
-    .contact-label {
-      font-size: 11px;
-      letter-spacing: 1px;
-      text-transform: uppercase;
-      color: rgba(255,255,255,0.35);
-      min-width: 100px;
-      padding-top: 2px;
-    }
-    .contact-value { font-size: 14px; color: rgba(255,255,255,0.85); }
-
-    /* ── Footer ── */
-    .footer {
-      background: #0a0f23;
-      padding: 20px 60px;
-      font-size: 12px;
-      color: rgba(255,255,255,0.2);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      letter-spacing: 0.3px;
-    }
-    .footer span { color: rgba(255,255,255,0.35); }
-
-    a { color: var(--gold-dark); }
-
-    @media (max-width: 640px) {
-      .header { padding: 36px 28px 30px; }
-      .body { padding: 36px 28px 48px; }
-      .header h1 { font-size: 28px; }
-      .footer { padding: 18px 28px; flex-direction: column; gap: 6px; text-align: center; }
+    *{margin:0;padding:0;box-sizing:border-box}
+    body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--ink-soft);line-height:1.8;font-size:15px}
+    .page{max-width:850px;margin:0 auto;background:var(--white);box-shadow:0 4px 60px rgba(0,0,0,.07)}
+    .header{background:#0a0f23;padding:46px 60px 38px;position:relative;overflow:hidden}
+    .header:before{content:"";position:absolute;top:-60px;right:-60px;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle,rgba(245,166,35,.18),transparent 70%)}
+    .brand-row{display:flex;align-items:center;gap:16px;margin-bottom:28px;position:relative}
+    .logo{width:48px;height:48px;border-radius:12px;background:var(--gold);display:flex;align-items:center;justify-content:center;font-family:'DM Serif Display',serif;font-size:24px;color:#000;flex-shrink:0}
+    .brand-name{font-family:'DM Serif Display',serif;font-size:22px;color:#fff}
+    .brand-tagline{font-size:12px;color:rgba(255,255,255,.5);letter-spacing:1.5px;text-transform:uppercase}
+    .header h1{font-family:'DM Serif Display',serif;font-size:38px;color:#fff;font-weight:400;margin-bottom:10px;position:relative}
+    .meta{font-size:12px;color:rgba(255,255,255,.5);letter-spacing:.4px;position:relative}
+    .gold-bar{height:3px;background:linear-gradient(90deg,var(--gold),transparent);margin-top:30px}
+    .body{padding:48px 60px 58px}
+    .intro{font-size:15px;color:var(--ink-mute);border-left:3px solid var(--gold);padding-left:20px;margin-bottom:28px}
+    .callout{background:var(--gold-light);border:1px solid rgba(245,166,35,.3);border-radius:10px;padding:18px 22px;margin-bottom:36px;font-size:13.5px;color:#624600}
+    .callout strong{color:var(--gold-dark)}
+    .section{margin-bottom:36px;padding-bottom:34px;border-bottom:1px solid var(--rule)}
+    .section:last-of-type{border-bottom:none;margin-bottom:0}
+    h2{font-family:'DM Serif Display',serif;font-size:20px;font-weight:400;color:var(--ink);margin-bottom:14px;display:flex;align-items:center;gap:12px}
+    h2 .num{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;background:var(--gold);color:#000;font-family:'DM Sans',sans-serif;font-size:12px;font-weight:700;flex-shrink:0}
+    h3{font-size:13px;font-weight:700;color:var(--ink);letter-spacing:.6px;text-transform:uppercase;margin:20px 0 9px}
+    p{margin-bottom:11px} p:last-child{margin-bottom:0}
+    ul{list-style:none;margin:8px 0 14px}
+    ul li{padding:6px 0 6px 20px;position:relative;font-size:14.5px;border-bottom:1px solid #f3f0eb}
+    ul li:last-child{border-bottom:none}
+    ul li:before{content:"";position:absolute;left:0;top:15px;width:6px;height:6px;border-radius:50%;background:var(--gold)}
+    li strong{color:var(--ink);font-weight:600}
+    a{color:var(--gold-dark);overflow-wrap:anywhere}
+    .table-wrap{overflow-x:auto;margin:14px 0 18px;border-radius:8px;border:1px solid var(--rule)}
+    table{width:100%;border-collapse:collapse;font-size:13.5px;min-width:520px}
+    th{background:#0a0f23;color:var(--gold);font-weight:600;padding:12px 15px;text-align:left}
+    td{padding:11px 15px;border-bottom:1px solid var(--rule);vertical-align:top}
+    tr:last-child td{border-bottom:none}
+    tr:nth-child(even) td{background:var(--bg)}
+    .contact-card{background:#0a0f23;border-radius:12px;padding:26px 30px;color:#fff}
+    .contact-card h3{color:var(--gold);margin-top:0}
+    .contact-card p{color:rgba(255,255,255,.7);font-size:14px}
+    .contact-card a{color:var(--gold);font-weight:600;text-decoration:none}
+    .contact-item{display:flex;gap:12px;margin-top:13px;flex-wrap:wrap}
+    .contact-label{font-size:11px;letter-spacing:1px;text-transform:uppercase;color:rgba(255,255,255,.45);min-width:110px}
+    .contact-value{font-size:14px;color:rgba(255,255,255,.9)}
+    .footer{background:#0a0f23;padding:20px 60px;font-size:12px;color:rgba(255,255,255,.45);display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+    .notice{font-size:12.5px;color:var(--ink-mute)}
+    @media(max-width:640px){
+      .header{padding:34px 26px 28px}.body{padding:34px 26px 44px}
+      .header h1{font-size:29px}.footer{padding:18px 26px;flex-direction:column;text-align:center}
+      .contact-card{padding:22px 20px}
     }
   </style>
 </head>
 <body>
 <div class="page">
-
-  <!-- Header -->
-  <div class="header">
+  <header class="header">
     <div class="brand-row">
-      <div class="logo">M</div>
+      <div class="logo" aria-hidden="true">M</div>
       <div>
         <div class="brand-name">MathCoins</div>
-        <div class="brand-tagline">Learn · Play · Earn</div>
+        <div class="brand-tagline">Learn · Play · Practice</div>
       </div>
     </div>
     <h1>Privacy Policy</h1>
-    <div class="meta">Effective Date: August 21, 2026 &nbsp;·&nbsp; Version 1.3</div>
+    <div class="meta">Effective date: December 18, 2026 &nbsp;·&nbsp; Version 1.5</div>
     <div class="gold-bar"></div>
-  </div>
+  </header>
 
-  <!-- Body -->
-  <div class="body">
-
+  <main class="body">
     <p class="intro">
-      This Privacy Policy governs the collection, use, and protection of information obtained through the MathsCoin mobile application ("App"), published on the Google Play Store. By using MathsCoin, you acknowledge and accept the practices described herein.
+      This Privacy Policy explains how MathCoins ("we", "us" or "our") collects, uses, stores and shares information when you use the MathCoins Android application ("App"). Please read it before using the App. This policy should be read together with any just-in-time notices and choices shown in the App.
     </p>
 
     <div class="callout">
-      <strong>Plain-language summary:</strong> MathsCoin is a free educational app supported by in-app advertising. We collect only what is necessary to operate the App and serve ads. We do not sell your personal data. All coin rewards are virtual and have no real-world monetary value.
+      <strong>Important about coins and rewards:</strong> Coins shown in MathCoins are virtual, promotional in-app units. They are not a bank balance, deposit, salary, debt, investment or guaranteed cash entitlement. Any redemption, reward or promotional gift is conditional on the rules displayed at the time, availability, verification and applicable law. No payout date or reward is guaranteed unless we expressly confirm it.
     </div>
 
-    <!-- 1 -->
-    <div class="section">
-      <h2><span class="num">1</span> Overview of the Application</h2>
-      <p>MathsCoin is a <strong>free educational mobile application</strong> designed to strengthen mathematical ability through interactive quizzes, a Spin Wheel, Scratch Card, and Number Guessing mini-games. Users earn virtual Gold Coins as a reward for correct answers and participation.</p>
-      <p>The App is intended for users aged <strong>13 and above</strong>. All coin balances are virtual and hold no monetary value. The App contains no gambling mechanics and no real-money transactions. MathsCoin is supported by <strong>in-app advertising</strong> displayed through third-party ad networks; the App does not otherwise sell in-app purchases of any kind. Daily earning limits are enforced server-side to maintain platform integrity.</p>
-    </div>
+    <section class="section">
+      <h2><span class="num">1</span> Who can use the App</h2>
+      <p>MathCoins is an educational math-practice and casual activity app. It is intended for people aged 13 or older. The App is not designed for children under 13, and we do not knowingly seek to collect their personal information.</p>
+      <p>If you believe a child under 13 has provided personal information, contact us using the details below. We will review the request and take appropriate steps, including deletion where appropriate.</p>
+    </section>
 
-    <!-- 2 -->
-    <div class="section">
-      <h2><span class="num">2</span> Information We Collect</h2>
-
-      <h3>2.1 — Provided by You</h3>
+    <section class="section">
+      <h2><span class="num">2</span> Information we collect</h2>
+      <h3>2.1 Information associated with your account</h3>
       <ul>
-        <li><strong>Google Sign-In Data:</strong> Display name, email address, and Google User ID are received via Firebase Authentication when you sign in. We never access or store your Google password.</li>
-        <li><strong>Support Communications:</strong> If you contact us for assistance, any information you voluntarily provide is used solely to resolve your request.</li>
+        <li><strong>Google Sign-In:</strong> When you sign in with Google, Firebase Authentication may receive and process account details made available through the sign-in flow, such as your display name, email address and Google/Firebase user identifier. We do not receive or store your Google password.</li>
       </ul>
 
-      <h3>2.2 — Collected Automatically</h3>
+      <h3>2.2 App activity and information you generate</h3>
       <ul>
-        <li><strong>Game Activity & Balances:</strong> Gold Coin balance, quiz responses, spin history, scratch card and number-guess usage are stored in Firebase Firestore, linked to your User ID.</li>
-        <li><strong>Daily Activity Timestamps:</strong> Date-based records used exclusively to enforce fair daily limits per feature.</li>
-        <li><strong>Referral & Share Counters:</strong> A lifetime count of "Share & Earn" actions is maintained to enforce the reward cap.</li>
-        <li><strong>Notification Preference:</strong> Your opt-in or opt-out status for daily reminders, stored in Firebase and locally via AsyncStorage.</li>
-        <li><strong>Local Device Cache:</strong> A lightweight coin balance cache stored via AsyncStorage to reduce network calls. Automatically cleared on logout or date change.</li>
-        <li><strong>Device & Crash Data:</strong> Firebase may collect device type, OS version, and app version for crash reporting and performance monitoring only.</li>
-        <li><strong>Advertising Identifiers:</strong> To display and measure in-app ads, our advertising partner(s) (e.g., Google AdMob) may collect your device's advertising ID, IP address, general device information, and ad interaction data (impressions, clicks). This data is used to serve ads, cap ad frequency, and measure ad performance.</li>
+        <li><strong>Gameplay and virtual balances:</strong> Quiz results or activity, coin balances, activity limits, attempt counters, timestamps, reward or redemption records and related account activity stored through our Firebase/Firestore services.</li>
+        <li><strong>Security and abuse prevention:</strong> Device or app-related identifiers and technical signals used by the App to enforce device restrictions, protect accounts, investigate suspicious activity and reduce abuse. The exact identifiers depend on the device, operating system and SDK behaviour.</li>
+        <li><strong>Preferences and local storage:</strong> Settings, notification preferences and temporary app data stored locally on your device, for example through AsyncStorage.</li>
+        <li><strong>Notifications:</strong> If notifications are enabled, the App or its notification provider may process a device notification token and your notification preferences to deliver app-related messages.</li>
       </ul>
 
-      <h3>2.3 — Information We Do Not Collect</h3>
+      <h3>2.3 Information collected by advertising and service providers</h3>
       <ul>
-        <li>Phone number, postal address, or government-issued identifiers</li>
-        <li>GPS, precise location, or geolocation data of any kind</li>
-        <li>Camera, microphone, or contact list access</li>
-        <li>Payment, banking, or financial account details</li>
+        <li><strong>Advertising:</strong> Google AdMob and its related services may process advertising identifiers, IP address, app/device information, approximate location inferred from IP where applicable, ad impressions, interactions, diagnostics and fraud-prevention signals to serve, measure and protect advertising. The information processed can depend on your device settings, consent choices, region and the SDK configuration.</li>
+        <li><strong>Firebase and Google services:</strong> Depending on the Firebase SDKs and features enabled in the App, Google may process technical information such as app instance or installation identifiers, device and app information, crash or diagnostic data, and service usage information to provide authentication, database, stability, security and related services.</li>
       </ul>
-      <p>Note: our advertising partner(s) may independently use device-level identifiers (such as the advertising ID) to serve and measure ads in accordance with their own privacy policies — see Section 5 and Section 10.</p>
-    </div>
 
-    <!-- 3 -->
-    <div class="section">
-      <h2><span class="num">3</span> How We Use Your Information</h2>
+      <h3>2.4 Information we do not ask you to provide</h3>
+      <p>We do not ask you to submit bank passwords, payment-card security codes, government identity documents or precise GPS location for the ordinary gameplay features described in this policy. Do not send sensitive information to our support email unless we specifically explain why it is required.</p>
+      <p class="notice">The exact data collected can vary with the App version, enabled SDKs, Android permissions and your choices. We will update this policy if our data practices materially change.</p>
+    </section>
 
+    <section class="section">
+      <h2><span class="num">3</span> How we use information</h2>
       <div class="table-wrap">
         <table>
-          <tr><th>Purpose</th><th>Data Used</th></tr>
-          <tr><td>Account creation and authentication</td><td>Google name, email, User ID</td></tr>
-          <tr><td>Accurate coin balance tracking</td><td>Coin balance, game activity timestamps</td></tr>
-          <tr><td>Enforcing daily gameplay limits</td><td>Daily activity dates, attempt counters</td></tr>
-          <tr><td>Fraud prevention and reward integrity</td><td>Share counters, timing data, activity logs</td></tr>
-          <tr><td>Daily reminder notifications (if enabled)</td><td>Notification preference flag only</td></tr>
-          <tr><td>Performance monitoring and bug resolution</td><td>Anonymised device data via Firebase</td></tr>
-          <tr><td>Displaying and measuring in-app advertisements</td><td>Advertising ID, IP address, ad interaction data</td></tr>
+          <thead><tr><th>Purpose</th><th>Examples of information used</th></tr></thead>
+          <tbody>
+            <tr><td>Sign-in and account management</td><td>Google profile details and Firebase user identifier</td></tr>
+            <tr><td>Provide app features</td><td>Gameplay activity, coin balance, counters and preferences</td></tr>
+            <tr><td>Enforce limits and prevent abuse</td><td>Activity timestamps, device/app identifiers and security logs</td></tr>
+            <tr><td>Deliver notifications</td><td>Notification settings and device notification token, where enabled</td></tr>
+            <tr><td>Show and measure ads</td><td>Advertising identifiers, IP address, device/app information and ad events processed by advertising providers</td></tr>
+            <tr><td>Maintain security and reliability</td><td>Technical diagnostics, crash information and service logs, where enabled</td></tr>
+            <tr><td>Respond to support and deletion requests</td><td>Your email address, account identifier and information you include in your request</td></tr>
+          </tbody>
         </table>
       </div>
+      <p>We use information only for the purposes described here, for purposes you authorize, or where otherwise permitted or required by applicable law.</p>
+    </section>
 
-      <p>Data is used exclusively for the purposes listed above, including supporting the App through in-app advertising. We do not conduct behavioural profiling beyond what is required for standard ad serving described in Sections 5 and 10.</p>
-    </div>
+    <section class="section">
+      <h2><span class="num">4</span> Advertising and third-party services</h2>
+      <p>The App is supported by advertising and may use Google AdMob. Advertising providers may collect or receive information from the App and your device to provide, personalize where permitted, measure and protect ads. Their processing is governed by their own privacy terms and settings.</p>
+      <p>Depending on your location and device, you may be able to manage advertising personalization or reset/delete your advertising identifier through Android or Google settings. These controls do not necessarily stop all ads.</p>
+      <p>We may use Google Firebase services, including Firebase Authentication and Cloud Firestore, to operate account and app features. We may also use WhatsApp if you independently choose to contact us or join an optional WhatsApp group. Information you share with WhatsApp is also subject to WhatsApp's own terms and privacy policy.</p>
+      <p>Relevant provider information: <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google Privacy Policy</a> and <a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener noreferrer">Firebase Privacy and Security</a>.</p>
+    </section>
 
-    <!-- 4 -->
-    <div class="section">
-      <h2><span class="num">4</span> Virtual Coin System</h2>
-      <p>Gold Coins are earned through legitimate gameplay only. All reward calculations are performed and verified <strong>server-side</strong> via Firebase Firestore atomic transactions. Client-side manipulation of coin balances is architecturally prevented.</p>
-
-      <h3>Daily Earning Limits</h3>
+    <section class="section">
+      <h2><span class="num">5</span> How information is shared</h2>
+      <p>We do not sell your personal information for money. We may share or make information available only as reasonably necessary in these circumstances:</p>
       <ul>
-        <li><strong>Quiz Questions:</strong> 9 per day · 10 coins each</li>
-        <li><strong>Spin Wheel:</strong> 3 spins per day</li>
-        <li><strong>Scratch Card:</strong> 3 cards per day</li>
-        <li><strong>Number Guess:</strong> 3 attempts per day</li>
-        <li><strong>Daily Cap:</strong> 500 coins maximum</li>
+        <li><strong>Service providers:</strong> Google/Firebase and Google AdMob, to provide authentication, database hosting, app services, advertising, diagnostics and security.</li>
+        <li><strong>Legal and safety reasons:</strong> Where disclosure is required by law, valid legal process, or is reasonably necessary to protect users, our rights, the App or the public.</li>
+        <li><strong>Business changes:</strong> If the App or its relevant operations are reorganized or transferred, subject to appropriate safeguards and applicable law.</li>
+        <li><strong>At your direction:</strong> When you choose to share information with a third-party service or community.</li>
       </ul>
+      <p>Third-party providers may process information on their own systems and under their own terms. We do not control their independent privacy practices.</p>
+    </section>
 
-      <p>MathsCoin does not involve real-money wagering, gambling, lotteries, or any feature that could constitute a regulated financial activity. All rewards are virtual and non-transferable, and are unrelated to in-app advertising.</p>
-    </div>
-
-    <!-- 5 -->
-    <div class="section">
-      <h2><span class="num">5</span> Data Sharing &amp; Disclosure</h2>
-      <p>We do not sell, rent, or trade your personal information. Data is shared only in the following limited circumstances:</p>
+    <section class="section">
+      <h2><span class="num">6</span> Storage, security and retention</h2>
+      <p>Account and gameplay information may be stored using Google Firebase/Cloud Firestore. Some preferences and temporary data may remain on your device. Data may be processed or stored in locations operated by our service providers, subject to their infrastructure and applicable law.</p>
+      <p>We use reasonable technical and organizational measures intended to protect information. No internet transmission or electronic storage method can be guaranteed to be completely secure.</p>
       <ul>
-        <li><strong>Google Firebase:</strong> Our infrastructure provider for authentication, database, and analytics. Subject to <a href="https://firebase.google.com/support/privacy" target="_blank">Firebase's Privacy Policy</a>.</li>
-        <li><strong>Advertising Partners:</strong> We work with third-party ad networks (e.g., Google AdMob) to display in-app ads. These partners may receive advertising identifiers and ad interaction data to serve and measure ads, and process this data under their own privacy policies.</li>
-        <li><strong>Legal Compliance:</strong> We may disclose information when required by applicable law, regulation, or valid legal process.</li>
-        <li><strong>Business Continuity:</strong> In the event of a merger, acquisition, or asset transfer, user data may be transferred subject to equivalent privacy protections and advance user notice.</li>
+        <li><strong>Active accounts:</strong> We retain account and associated app information while it is needed to provide the App and maintain the account.</li>
+        <li><strong>Deletion requests:</strong> When a verified account deletion request is completed, we delete or de-identify associated personal information that we are not required or permitted to retain.</li>
+        <li><strong>Security records:</strong> Limited records may be retained for up to 12 months where reasonably needed for fraud prevention, security, dispute resolution or legal compliance. If a longer period is legally required or necessary to resolve a specific dispute, the relevant records may be retained for that period.</li>
+        <li><strong>Backups:</strong> Residual copies may remain temporarily in routine backups until they are overwritten or securely deleted under the applicable backup cycle.</li>
       </ul>
-      <p>Aside from our advertising partner(s), no analytics reseller, data broker, or marketing partner receives personal data from MathsCoin.</p>
-    </div>
+    </section>
 
-    <!-- 6 -->
-    <div class="section">
-      <h2><span class="num">6</span> Data Retention &amp; Deletion</h2>
+    <section class="section" id="account-deletion">
+      <h2><span class="num">7</span> Your choices, rights and account deletion</h2>
+      <h3>7.1 Account deletion</h3>
+      <p>You may request deletion of your MathCoins account and associated personal data. To request deletion from outside the App, email <a href="mailto:mathscoin16@gmail.com?subject=MathCoins%20Account%20Deletion%20Request">mathscoin16@gmail.com</a> with the subject <strong>MathCoins Account Deletion Request</strong>. Include the email address used for sign-in so that we can verify the account. Do not send your Google password.</p>
+      <p>Where available, you can also start the deletion process from the account or settings area inside the App. We may ask for reasonable information to verify that you control the account. We aim to process verified requests within 30 days, subject to applicable law and any necessary verification.</p>
+      <p>Account deletion removes access to the account and results in deletion of associated personal data, except information we are legally required or legitimately permitted to retain for security, fraud prevention, legal claims or compliance. Any retained information will be restricted and kept only for the relevant purpose and period.</p>
+
+      <h3>7.2 Other privacy choices</h3>
       <ul>
-        <li>User Firestore documents are retained for the duration your account remains active.</li>
-        <li>Activity logs are retained for up to <strong>12 months</strong> for fraud prevention purposes.</li>
-        <li>Local device cache is cleared automatically upon logout or date change.</li>
-        <li>Advertising data is retained by our ad partner(s) in accordance with their own retention policies.</li>
+        <li>You can manage app permissions and notifications through Android settings.</li>
+        <li>You can manage advertising personalization and advertising identifier settings through your device or Google settings, where available.</li>
+        <li>You may contact us to request access to, correction of, or deletion of personal information associated with your account, subject to verification and applicable law.</li>
+        <li>You may withdraw consent for processing where consent is the applicable legal basis. This may affect features that depend on that processing.</li>
       </ul>
-      <p>Upon a verified account deletion request, all personal data will be permanently removed within <strong>30 days</strong>. To request deletion, email us at the address in Section 12 with the subject line: <em>"Account Deletion Request – MathsCoin"</em>.</p>
-    </div>
+    </section>
 
-    <!-- 7 -->
-    <div class="section">
-      <h2><span class="num">7</span> Children's Privacy</h2>
-      <p>MathsCoin does not knowingly collect personal information from children under the age of 13. The App is appropriate for users aged 13 and above. If you have reason to believe a child under 13 has registered an account, please contact us immediately and we will promptly delete the account and all associated data without charge or delay.</p>
-    </div>
+    <section class="section">
+      <h2><span class="num">8</span> Rewards, virtual coins and misuse</h2>
+      <p>Coins are virtual in-app units and have no guaranteed monetary value. Any promotional redemption or gift is subject to the rules, eligibility conditions, verification, availability and applicable law displayed by us at the relevant time. We do not promise a fixed payout date.</p>
+      <p>Use of bots, scripts, emulators for abuse, tampering with app requests, multiple accounts to evade limits, fraudulent ad interactions or manipulation of referrals/rewards is prohibited. Where there is credible evidence of abuse, we may investigate, restrict features, reverse improperly obtained virtual balances, pause a pending promotional reward, or suspend/close an account as permitted by applicable law. We will handle personal data during such investigations in accordance with this policy.</p>
+    </section>
 
-    <!-- 8 -->
-    <div class="section">
-      <h2><span class="num">8</span> Security Measures</h2>
-      <ul>
-        <li><strong>Firebase Security Rules:</strong> Each user may only read and write their own data; cross-user access is prohibited at the database rule level.</li>
-        <li><strong>Atomic Transactions:</strong> All coin updates use Firestore server-side transactions, eliminating race conditions or double-credit exploitation.</li>
-        <li><strong>Field-Level Write Restrictions:</strong> Firestore rules enforce strict field validation so clients can only update explicitly permitted fields.</li>
-        <li><strong>Deterministic Reward Hashing:</strong> Scratch card rewards are computed via a server-side hash; rooted or emulated devices cannot alter reward outcomes.</li>
-        <li><strong>OAuth 2.0 Authentication:</strong> We never store, transmit, or have access to user passwords.</li>
-      </ul>
-    </div>
+    <section class="section">
+      <h2><span class="num">9</span> International processing</h2>
+      <p>Our service providers may process information on servers located outside your state or country. Where this occurs, we rely on the providers' infrastructure and safeguards and comply with applicable legal requirements for such processing.</p>
+    </section>
 
-    <!-- 9 -->
-    <div class="section">
-      <h2><span class="num">9</span> Your Rights</h2>
-      <p>Subject to applicable law, you have the following rights regarding your personal data:</p>
-      <ul>
-        <li><strong>Right to Access:</strong> Request a copy of the personal data we hold about you.</li>
-        <li><strong>Right to Rectification:</strong> Request correction of inaccurate or incomplete data.</li>
-        <li><strong>Right to Erasure:</strong> Request permanent deletion of your account and all associated data.</li>
-        <li><strong>Right to Withdraw Consent:</strong> Disable push notifications at any time through the App's Settings screen.</li>
-        <li><strong>Right to Restriction:</strong> Request that we limit processing of your data in certain circumstances.</li>
-        <li><strong>Ad Personalisation Choices:</strong> You may limit ad tracking or reset your advertising ID through your device's operating system settings (Android Settings → Privacy → Ads).</li>
-      </ul>
-      <p>All requests will be acknowledged and actioned within <strong>30 days</strong> of receipt.</p>
-    </div>
+    <section class="section">
+      <h2><span class="num">10</span> Changes to this policy</h2>
+      <p>We may update this Privacy Policy when the App, our service providers or legal requirements change. We will update the effective date above and, where appropriate, provide an in-app notice or another reasonable notice of material changes. Please review this page periodically.</p>
+    </section>
 
-    <!-- 10 -->
-    <div class="section">
-      <h2><span class="num">10</span> Third-Party Services</h2>
-      <ul>
-        <li><strong>Google Firebase Authentication</strong> — <a href="https://firebase.google.com/support/privacy" target="_blank">firebase.google.com/support/privacy</a></li>
-        <li><strong>Google Firebase Firestore</strong> — Encrypted cloud database storage</li>
-        <li><strong>Google Firebase Analytics</strong> — Anonymised app performance data</li>
-        <li><strong>Google Sign-In (OAuth 2.0)</strong> — Secure authentication only</li>
-        <li><strong>Google AdMob (or equivalent ad network)</strong> — Serves in-app advertisements; may collect the advertising ID, IP address, and ad interaction data. See <a href="https://policies.google.com/technologies/ads" target="_blank">Google's Ads Policy</a>.</li>
-      </ul>
-      <p>MathsCoin displays advertisements through the third-party ad network(s) listed above. We do not integrate data brokers or marketing platforms beyond what is necessary to serve these ads.</p>
-    </div>
-
-    <!-- 11 -->
-    <div class="section">
-      <h2><span class="num">11</span> Policy Updates</h2>
-      <p>We reserve the right to update this Privacy Policy as the App evolves or as required by applicable law. Material changes will be reflected via an updated "Effective Date" at the top of this document and, where practicable, notified through an in-app notice. Continued use of MathsCoin following any update constitutes acceptance of the revised terms.</p>
-      <p>We recommend reviewing this policy periodically. Archived versions are available upon request.</p>
-    </div>
-
-    <!-- 12 -->
-    <div class="section">
-      <h2><span class="num">12</span> Contact &amp; Data Requests</h2>
+    <section class="section">
+      <h2><span class="num">11</span> Contact and privacy requests</h2>
       <div class="contact-card">
-        <h3>Get in Touch</h3>
-        <p>For privacy inquiries, data requests, or account deletion, contact us directly.</p>
-        <div class="contact-item">
-          <div class="contact-label">Application</div>
-          <div class="contact-value">MathsCoin</div>
-        </div>
+        <h3>MathCoins – Privacy Support</h3>
+        <p>For privacy questions, account access, correction or deletion requests, contact:</p>
         <div class="contact-item">
           <div class="contact-label">Email</div>
           <div class="contact-value"><a href="mailto:mathscoin16@gmail.com">mathscoin16@gmail.com</a></div>
         </div>
         <div class="contact-item">
-          <div class="contact-label">Response Time</div>
-          <div class="contact-value">Within 5–7 business days</div>
+          <div class="contact-label">Deletion subject</div>
+          <div class="contact-value">MathCoins Account Deletion Request</div>
         </div>
         <div class="contact-item">
-          <div class="contact-label">Deletion Requests</div>
-          <div class="contact-value">Subject: <em>"Account Deletion Request – MathsCoin"</em></div>
+          <div class="contact-label">Response target</div>
+          <div class="contact-value">We aim to respond within 5–7 business days. Verified deletion requests are targeted for completion within 30 days, subject to verification and lawful retention.</div>
         </div>
       </div>
-    </div>
+      <p class="notice" style="margin-top:14px">This document is a privacy notice, not a complete set of commercial terms or a legal opinion. Any separate terms governing optional rewards or promotions should be made available to users before they participate.</p>
+    </section>
+  </main>
 
-  </div><!-- /body -->
-
-  <div class="footer">
-    <span>&copy; 2026 MathsCoin. All rights reserved.</span>
-    <span>Privacy Policy v1.3 &nbsp;·&nbsp; mathscoin16@gmail.com</span>
-  </div>
-
+  <footer class="footer">
+    <span>© 2026 MathCoins. All rights reserved.</span>
+    <span>Privacy Policy v1.5 · mathscoin16@gmail.com</span>
+  </footer>
 </div>
 </body>
 </html>
